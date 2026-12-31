@@ -1,0 +1,1064 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Equivariant graph products and hyperfinite subfactors}
+\author{ChatGPT 6.3 and Banica 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct strictly outer actions on the hyperfinite factor for duals of graph products, equivariant under all label preserving graph symmetries, assuming strict outerness at each vertex. The reflections of the line about $0$ and $1/2$ give irreducible hyperfinite subfactors of index $4n^2$, for every $n\geq2$. If $D,E$ are commutation sets first differing at $d$, their box dimensions first differ at $4d$. The principal graph norm is continuous in the commutation set and strictly increasing under inclusion. We compute its minimum and its asymptotics near the complete graph. At each index $4n^2$ we obtain continuum many norms below the range of the Bisch-Haagerup construction by finite groups.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Suppose that we have an action of a discrete quantum group on the hyperfinite $\mathrm{II}_1$ factor $R$, and that we want to repeat it along the integers. We want neighboring copies to commute, and a translation by one to carry each copy to the next. There is an easy way of doing this, by putting each copy on its own tensor factor. The trouble is that the actions at $0$ and $2$ will commute too.
+
+Let $K$ be a compact quantum group of Kac type. Put a copy of $K$ at each integer, with commutation imposed along the edges of the line, in the sense of Caspers and Fima \cite{cf}. Can the dual of this graph product act strictly outerly on $R$, with translation implemented by an automorphism of $R$? This is a special case of the equivariance problem in \cite{products}.
+
+\vfill
+\begingroup
+\footnotesize
+\raggedright
+\rule{.28\textwidth}{.4pt}\par
+\vspace{2pt}
+\textit{2020 Mathematics Subject Classification.} 46L37 (46L65, 46L54).\\
+\textit{Key words.} Quantum group action, graph product, hyperfinite subfactor.\par
+\endgroup
+\newpage
+
+The existence of the action is known for any countable graph, with equivariance in the case of the complete graph \cite{products}. In the general construction one chooses a conjugating automorphism at each vertex, keeping the others fixed. With translation symmetry all the choices are determined by the one at $0$. We recover independent choices on finite sets by coloring the vertices, and use anticommuting symmetries to accommodate vertex stabilizers.
+
+All graphs and sets of irreducibles are finite or countable. We use compact quantum groups of Kac type and factors with separable predual. We allow a countable list of labels, each standing for a compact quantum group. Permutations carry a copy of a group to another copy by the given identification.
+
+\begin{introthm}
+Let $G_X$ be the graph product of the groups $K_x$ on a labeled graph $X$. If each $\widehat K_x$ acts strictly outerly on $R$, there is a strictly outer action $\alpha$ of $\widehat G_X$ on $R$ and a continuous action $s$ of the full group of label preserving graph automorphisms such that
+\[
+ \alpha_{g(v)}s_g=(s_g\otimes id)\alpha_v
+\]
+for every $g$ and every representation $v$. For any countable group $\Gamma$ acting by these permutations, the dual of $G_X\rtimes\Gamma$ acts strictly outerly on $R$ if and only if all the vertex duals do.
+\end{introthm}
+
+The choices can be made simultaneously on all graphs with the given labels, compatibly with restriction to induced subgraphs. No matrix model is assumed.
+
+Our application uses the reflections $a(i)=1-i$ and $b(i)=-i$. Given a set $D$ of positive integers, join $i,j$ when $|i-j|\in D$. Nicoara and Popa \cite{np} obtained continuum many principal graphs at indices $6$ and $8$. At index $8$ they use these same reflections and involutions indexed by the integers with prescribed commuting distances. They compare closed walks for nested sets and obtain noncomputable walk counts. We replace the involutions by copies of a quantum group and insert a representation at $0$ into a Bisch-Haagerup inclusion \cite{bh}.
+
+\begin{introthm}
+Suppose that $\widehat K$ acts strictly outerly on $R$ and $v\in Irr(K)$ has dimension $n\geq2$. There are irreducible hyperfinite subfactors of index $4n^2$, one for each $D$ as above. If $D,E$ first differ at $d$ and $d\in E$, their positive box dimensions satisfy
+\[
+ p_k(D)=p_k(E)\quad(k<4d),\qquad p_{4d}(D)<p_{4d}(E).
+\]
+In particular the unweighted rooted principal graph determines $D$.
+\end{introthm}
+
+This comparison applies to arbitrary pairs of sets. The same threshold holds for the original index $8$ construction. For comparison, Nicoara \cite{nicoara} obtained continuum many principal graphs at every index $m^2$, $m\geq3$, using reducible diagonal inclusions.
+
+The growth of the box dimensions gives a second way to distinguish the subfactors. Write $s=\|\chi_v\|_{C_r(K)}$ for the reduced norm of the vertex character. For ordinary compact groups $s=n$, whereas for the fundamental representation of $O_n^+$ we have $s=2$ for every $n\geq2$.
+
+\begin{introthm}
+For fixed $K,v$ as above the norm $\lambda_D$ of the principal graph is continuous in the product topology and strictly increasing under inclusion of commutation sets. Its maximum is $2s$. If $d$ is the first missing distance, then
+\[
+ 1-\frac{\lambda_D^2}{4s^2}=\frac{\pi^2}{4d^2}+O\left(\frac{\log d}{d^3}\right)
+\]
+as $d\to\infty$, uniformly in $K,v$ and the remaining distances. Varying $D$ alone gives continuum many distinct norms.
+\end{introthm}
+
+Irreducible hyperfinite subfactors with continuum many principal graph norms are known at every composite index greater than $4$ by \cite{fixed}. Here we fix both the vertex group and its representation. We can also separate the families numerically. At index $4n^2$ the Bisch-Haagerup construction with $2$ finite groups has norm at least $2\sqrt{2n-1}$. For the fundamental representation of $O_n^+$ our norms lie between $\sqrt{6\sqrt3}$ and $4$, with both endpoints attained. For $n\geq3$ the entire family is therefore below the group bound. At index $16$ continuum many of our norms are still below that bound.
+
+Strictness under addition of distances is a question about exponential growth. A strict inequality between individual walk counts can disappear on taking roots. For groups the corresponding question about quotients is answered by Kesten's theorem \cite{kesten,banach}.
+
+The paper is organized as follows. We discuss actions and the translation problem, construct the factors and establish relative outerness by means of Popa's free independence theorem. We pass to simultaneous equivariance and crossed products. We then study the subfactors, reconstruct the commuting distances and compare with index $8$. We finish with the principal graph norm, the free case and the asymptotic estimate.
+
+\medskip
+\noindent{\em Acknowledgments.} We thank Claude for pointing out the normalization by the reduced character norm, for the free case calculation, for independent numerical checks and for comments on the relation with earlier work.
+
+\section{Actions on factors}
+
+An action of an ordinary discrete group assigns an automorphism to each group element. For a discrete quantum group we have a matrix of maps for each irreducible representation of the compact dual. Matrix multiplication and tensor multiplication play different roles in this description. We recall our conventions from \cite{products,previous}.
+
+Let $G$ be a compact quantum group of Kac type. Write $Pol(G)$ for the Hopf $*$-algebra spanned by the coefficients of its finite dimensional unitary representations. For $v$ acting on $H_v$ we have $\Delta(v_{ij})=\sum_k v_{ik}\otimes v_{kj}$. The entries of $v\otimes w$ are $v_{ij}w_{kl}$ in positions $(i,k),(j,l)$. We denote the Haar trace by $h$.
+
+\begin{defn}
+An action of $\widehat G$ on a finite factor $M$ consists of normal unital $*$-homomorphisms
+\[
+ \alpha_v:M\to M\bar\otimes B(H_v),\qquad
+ \alpha_1=id,\qquad
+ (\alpha_v\otimes id)\alpha_w=\alpha_{v\otimes w},
+\]
+natural for scalar intertwiners. The action is strictly outer when $M'\cap(M\rtimes\widehat G)=\mathbb C$.
+\end{defn}
+
+The blocks preserve the normalized traces. In the crossed product there are implementing unitary matrices $U_v$ with $\alpha_v(x)U_v=U_v(x\otimes1)$. Their entries for nontrivial irreducibles have zero expectation onto $M$. The crossed product is finite with the trace given by the canonical expectation. We use the following form of the criterion for strict outerness of Vaes \cite{vaes}, as in \cite{products}.
+
+\begin{lem}\label{column}
+An action is strictly outer if and only if, for each $v\in Irr(G)-\{1\}$, the equation
+\[
+ \alpha_v(x)b=bx\qquad(x\in M)
+\]
+has only the zero solution in $L^2(M)\otimes H_v$.
+\end{lem}
+\begin{proof}
+For a solution, $b^*b$ is a central $L^1$ element, hence scalar. Thus $b$ is bounded, and $U_v^*b$ has entries in the relative commutant with zero expectation onto $M$. Conversely, if the relative commutant is nonscalar, the dual action on it has a nonzero spectral row $Y$ for a nontrivial irreducible $v$, since the fixed points are scalar. The column $U_vY^*$ has entries in $M$ and solves the equation.
+\end{proof}
+
+We say that $v$ is outer on $B\subset M$ when the same conclusion holds using only $x\in B$, with the columns still taken over $M$. This passes to subrepresentations and to larger test algebras. Tensoring the action with the identity on another finite factor preserves outerness on $B\otimes1$, by slicing the columns on the new factor.
+
+\begin{lem}\label{tail}
+If $v$ is outer on $B$ and $D\subset B$ is a unital full matrix algebra, then $v$ is outer on $D'\cap B$.
+\end{lem}
+\begin{proof}
+Given a solution $b$ on $D'\cap B$ and matrix units of $D$, all the columns
+\[
+ \sum_i\alpha_v(e_{ik})b e_{li}
+\]
+solve the equations on $D$ and on its commutant in $B$. Thus they vanish. Multiplication on the left by $\alpha_v(e_{k1})$ and on the right by $e_{1l}$ gives $\alpha_v(e_{kk})b e_{ll}=0$. Sum over $k,l$.
+\end{proof}
+
+For the finite tests it will be useful to allow both full matrix algebras and abelian algebras. Let $\mathcal U$ be a finite group of unitaries, possibly with multiplication up to scalars. We use representatives modulo scalars in the latter case.
+
+\begin{lem}\label{average}
+The squared norm of the projection of $b$ onto the solutions for the algebra generated by $\mathcal U$ is
+\[
+ f_{\mathcal U}(\alpha_v,b)=\frac{1}{|\mathcal U|}\sum_{a\in\mathcal U}
+ \tau(b^*\alpha_v(a)b a^*).
+\]
+In particular this number belongs to $[0,\|b\|_2^2]$.
+\end{lem}
+\begin{proof}
+The unitaries $b\mapsto\alpha_v(a)b a^*$ form an ordinary representation, since the scalar factors cancel. Its average is the orthogonal projection onto the fixed vectors.
+\end{proof}
+
+For $M_l(\mathbb C)$ we can use the $l^2$ products of powers of the shift and of the diagonal matrix with entries $\exp(2\pi i j/l)$. All but the identity have trace zero. For commuting independent symmetries with the uniform trace we use their square-free products. For an increasing exhaustion by finite dimensional test algebras the projections decrease to the projection for the weak closure. Thus outerness is a $G_\delta$ condition whenever the blocks depend continuously on parameters in the pointwise $2$-norm topology. Indeed we require an average smaller than $\varepsilon$ for each positive rational $\varepsilon$ and each column in a countable dense set.
+
+Here and below a local matrix algebra is obtained by taking finitely many sites in a tensor product of full matrix algebras. We use the usual Polish topology on $Aut(R)$. Local inner automorphisms are dense, since the restriction to any matrix stage can be implemented by a unitary, which in turn can be approximated in $2$-norm by local unitaries. The latter assertion follows by taking expectations and using polar decomposition in the matrix stages.
+
+\section{One shift}
+
+Let $X$ be a simple graph with a compact quantum group $K_x$ at each vertex. The full algebra of $G_X$ is generated by the full algebras of the $K_x$, with commutation imposed along the edges. We write $G_F$ for the product over an induced subgraph on $F$. Its polynomial algebra embeds in $Pol(G_X)$, with a retraction given by applying the counit off $F$. The retractions for $A,B$ compose to the retraction for $A\cap B$. In particular
+\[
+ Irr(G_A)\cap Irr(G_B)=Irr(G_{A\cap B}).
+\]
+Indeed an irreducible belongs to either side precisely when its coefficients belong to the corresponding polynomial algebra. Every irreducible comes from a finite subgraph, by generation. We use the smallest such vertex set as its support.
+
+An action of $\widehat G_X$ amounts to actions $\alpha^x$ of the vertex duals, satisfying
+\[
+ (\alpha^x_v\otimes id)\alpha^y_w
+ =\Sigma(\alpha^y_w\otimes id)\alpha^x_v
+ \qquad(x\sim y),
+\]
+where $\Sigma$ flips the representation legs. In fact the module action of the algebraic free product factors through the commutation relations exactly under these conditions. The algebraic presentation and the description of irreducibles are due to Caspers and Fima \cite{cf}. On a fixed tensor word the block is obtained by composition, and on a subrepresentation by scalar compression. Both operations preserve pointwise continuity here, since the maps are trace preserving.
+
+As a warm-up we solve the translation problem with the tensor factors of \cite{products}. The point here is to keep the prescribed geometric shift. Existence alone is a special case of simultaneous equivariance. Only this warm-up uses the relative outerness result of \cite{products}. Take a translation invariant graph on $\mathbb Z$. Put a copy $A_i$ of $R$ at $i$, an auxiliary copy $C_i$ there, and a copy $R_{ij}=R_{ji}$ at each unordered nonedge. Take the tensor product of all these factors, with its geometric shift $s$. Put
+\[
+ Q_i=A_i\bar\otimes C_i\bar\otimes\left(\bar\bigotimes_{j\ne i,\ j\not\sim i}R_{ij}\right).
+\]
+Fix a strictly outer action of $\widehat K$ on $A_0$, transport it to $A_i$ and extend by the identity. Conjugate the $i$-th action by $s^i\vartheta s^{-i}$, where $\vartheta\in Aut(Q_0)$ is extended by the identity. The actions commute on edges and are covariant for every choice of $\vartheta$.
+
+\begin{thm}
+For a dense $G_\delta$ set of $\vartheta\in Aut(Q_0)$ every irreducible involving $i$ is outer on $A_i\bar\otimes C_i$. In particular the strictly outer action can be taken covariant for the prescribed geometric shift.
+\end{thm}
+\begin{proof}
+Fix a finite set $F$, a representation $\rho\in Irr(G_F)$ involving $i$, a local column $b$, a number $\varepsilon>0$ and a nonempty open set of parameters. It is enough to get $f_{\mathcal U}<\varepsilon$ in this open set for a matrix stage of $A_i\bar\otimes C_i$. The auxiliary factors are infinite tensor products containing arbitrarily late copies of $M_q(\mathbb C)$ for $q$ a power of $2$. Choose $q\geq |F|$ so large that
+\[
+ \binom{|F|}{2}\,\|b\|_2^2/q<\varepsilon/2.
+\]
+Choose a local inner automorphism in the open set and specify a neighborhood of it by finitely many local tests. At each vertex set aside the same late copy of $M_q(\mathbb C)$ in $C_j$, missing these data and the column. Denote its diagonal minimal projections by $p_{jc}$, $1\leq c\leq q$. Use a superscript $0$ for the factors with the reserved copies omitted.
+
+Take $q$ independent parameters $\delta_c\in Aut(Q_0^0)$. For an injection $\ell:F\to\{1,\ldots,q\}$, assign $s^j\delta_{\ell(j)}s^{-j}$ to $j$. This assignment is an open surjection onto the product of the parameter spaces over $F$. By \cite{products} the required relative outerness on $A_i\bar\otimes C_i^0$ holds on a dense $G_\delta$ in this product. The initial action on each $A_j\bar\otimes C_j^0$ is strictly outer by slicing. Intersect the inverse images for the finitely many injections. We may choose all $\delta_c$ in the specified neighborhood on the unreserved factors.
+
+Choose one matrix stage in $A_i\bar\otimes C_i^0$ large enough to have $f_{\mathcal U}<\varepsilon/2$ for every injection. By continuity we can now replace each $\delta_c$ by $Ad(u_c)$, with $u_c$ a local unitary of $Q_0^0$, preserving all these strict inequalities and the neighborhood conditions. Use the single parameter
+\[
+ \vartheta=Ad\left(\sum_{c=1}^q p_{0c}u_c\right).
+\]
+On each prescribed test its squared distance to the chosen local inner automorphism is the average of the squared distances for the $q$ choices. This puts it in the open set.
+
+For any coloring $\ell$ of $F$, put $p_\ell=\prod_{j\in F}p_{j,\ell(j)}$. The conjugated vertex blocks fix these projections. On the algebra omitting the reserved matrices, compression by $p_\ell$ gives precisely the blocks for the indicated choices of local unitaries, multiplied by $p_\ell$. This assertion passes to compositions and scalar compressions. Since the trace of $p_\ell$ is $q^{-|F|}$ and the column and test omit the reserved matrices, we obtain
+\[
+ f_{\mathcal U}=\frac{1}{q^{|F|}}\sum_\ell f_{\mathcal U}^{\,\ell}
+ \ \leq\ \max_{\ell\ {\rm injective}} f_{\mathcal U}^{\,\ell}
+   + \binom{|F|}{2}\frac{\|b\|_2^2}{q}<\varepsilon.
+\]
+Here the probability of equality of the colors at any specified pair is $1/q$. This proves density. The countable intersection of the open dense sets gives the result.
+\end{proof}
+
+For the path on $[0,2]$ the only internal factor shared by distinct vertices is $R_{02}$. On $[0,3]$ there are $R_{02},R_{13},R_{03}$. Although $R_{02}$ and $R_{13}$ are translates, the parameters in each injective coloring of the $4$ vertices are independent. The loss is at most $6/q$ times the squared column norm. We never need to keep a particular coloring as the interval grows.
+
+The proof works for a free action on the vertices, with one parameter per orbit. A stabilizer may permute the factors $R_{ij}$ at a fixed $i$. In this case the transport of an arbitrary parameter from an orbit representative need not be well defined. We change the realization of the factors to deal with this problem.
+
+\section{Anticommuting symmetries}
+
+We want a family of copies of $M_2(\mathbb C)$, indexed by the vertices, with the following properties. Neighbors commute, each stabilizer acts trivially on the copy at its vertex, and for each nonedge we have an explicit pair of anticommuting elements. On the line the commutation signs of the $X_i$ below are those of the binary shifts of Powers \cite{powers}, studied in particular by Price \cite{price}. The bitstream records the missing distances. Adjoining the $Z_i$ gives full matrix algebras on all finite subsets.
+
+\begin{prop}\label{spins}
+For a finite or countable graph $X$ there is a tracial algebra generated by symmetries $Z_i,X_i$ at each vertex, with relations
+\[
+ Z_i Z_j=Z_j Z_i,\qquad X_i Z_j=(-1)^{\delta_{ij}} Z_j X_i,\qquad
+ X_i X_j=(-1)^{e_{ij}}X_j X_i,
+\]
+where $e_{ij}=1$ for distinct nonadjacent vertices and $e_{ij}=0$ otherwise. On a finite subset $F$ these generate a full matrix algebra of size $2^{|F|}$. Every graph symmetry acts by permuting the named generators.
+\end{prop}
+\begin{proof}
+Enumerate the vertices and use the ordinary Pauli matrices
+\[
+ z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ x=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+on separate tensor factors. Put $Z_i=z_i$ and $X_i=x_i\prod_{j<i}z_j^{e_{ij}}$. These satisfy the relations and generate the tensor product. The ordered monomials with exponents $0,1$ are orthonormal, since a monomial involving some $X_i$ has zero trace on that site, and the same holds for any nonempty product of the $Z_i$ alone. The presentation on $F$ therefore agrees with the construction using only $F$ in any order. The trace is independent of the enumeration, giving the last assertion by extension to the weak closure.
+\end{proof}
+
+We use countably many independent copies of this construction, called levels. For each vertex, its own generators over a set of levels generate a tensor factor. Indeed at each level we can put that vertex first. More generally the algebra of a finite set $F$ of vertices splits off as a tensor factor, also over infinitely many levels. On one level, to obtain commuting complementary generators at $j\notin F$, keep $Z_j$ and replace $X_j$ by
+\[
+ X_j\prod_{i\in F}Z_i^{e_{ij}}.
+\]
+These commute with the entire algebra of $F$, satisfy the original relations among themselves, and together with $F$ generate the whole algebra. The product trace follows from the matrix factor decomposition.
+
+This splitting concerns the algebra of $F$ and its commutant. At nonadjacent vertices the original named algebras do not commute. An automorphism of a tensor factor is always extended by the identity on its relative commutant. In particular its action is specified without choosing an order of the other vertices.
+
+For the next construction take $q\geq2$ colors. For each unordered pair of distinct colors take an infinite sequence of levels, disjoint for different pairs. Fix a finite graph $F$ with an injective coloring $\ell$. At $i$ use just the sequences for
+\[
+ \{\ell(i),c\},\qquad c\ne\ell(i).
+\]
+Write $B_i$ for the factor generated by the copies at $i$ on these sequences and $B_{ij}\subset B_i$ for the sequence corresponding to $\{\ell(i),\ell(j)\}$. Thus $B_{ij}$ and $B_{ji}$ are the $2$ sides of a pair. Only $i,j$ use this sequence among the vertices of $F$. For a nonedge we have at its $m$-th level
+\[
+ X_{im}X_{jm}=-X_{jm}X_{im}.
+\]
+Symmetries on different levels commute. The pair of color indices in this notation is understood.
+
+Take also private tensor factors $A_i\simeq R$ carrying strictly outer actions of the vertex duals. Write $M$ for the product of the private factors and the level algebras, allowing any further finite tensor factor with separable predual and trivial action. Put $Q_i=A_i\bar\otimes B_i$. Conjugate the initial action at $i$ by $\delta_i\in Aut(Q_i)$ and extend as above. Neighbors have commuting supports, so this gives an action of the dual of $G_F$. To see this directly, approximate both automorphisms by inner automorphisms of their respective factors. Each implementing unitary is fixed by the initial action at the other vertex and the $2$ unitaries commute. The block identities pass to the limit.
+
+\begin{thm}\label{independent}
+For a dense $G_\delta$ set in $\prod_{i\in F}Aut(Q_i)$ the following holds for every $J\subset F$ and $i\in J$. Each irreducible of $G_J$ involving $i$ is outer on $A_i$ and on each $B_{ji}$ with $j\in F-J$ nonadjacent to $i$.
+\end{thm}
+
+\noindent
+The order of the indices in $B_{ji}$ is important. We test on the side belonging to the absent vertex. When we add this vertex its own available factor is precisely the one on which we need the old action to be outer.
+
+\begin{proof}
+The assertion is a $G_\delta$ condition by Lemma \ref{average}. We prove density by induction on $|J|$, starting with the empty set. Fix $i\in J$, put $I=J-\{i\}$ and let $L$ be the graph product over the neighbors of $i$ in $I$. Put $H=G_I$. Choose all the old parameters in a given basic open set so that the induction hypothesis holds on $I$ for every vertex there.
+
+The old action is trivial on $S=A_i$. On writing $M=M_0\bar\otimes S$, its restriction to $M_0$ is strictly outer since each nontrivial irreducible is outer on some old private factor. The blocks of $L$ fix $B_i$ pointwise. Every $h\in Irr(H)-Irr(L)$ involves a nonneighbor $j\in I$ of $i$. By induction it is outer on $B_{ij}\subset B_i$, hence on $B_i$. Here outerness descends to $M_0$ since a column over $M_0$ is a column over $M$.
+
+Every irreducible involving $i$ is contained in a word
+\[
+ \rho=h_0\otimes k_1\otimes h_1\otimes\ldots\otimes k_l\otimes h_l,
+\]
+where $l\geq1$, the $k_r$ are nontrivial irreducibles at $i$, and $h_r\in Irr(H)$ with $h_r\notin Irr(L)$ for $0<r<l$. Indeed minimize $l$ in a product containing the irreducible. An interior representation of $L$ could be commuted past the next $k$, and the adjacent products decomposed to shorten the word. The end representations may be trivial.
+
+We give the density argument for such a word. Form the finite factor
+\[
+ P=P_0\bar\otimes P_1,\qquad
+ P_0=M_0\rtimes\widehat H,\qquad P_1=S\rtimes\widehat K_i.
+\]
+Both crossed products are factors by strict outerness. Let $U_h,V_k$ be the corresponding unitary matrices. Take a local column $b$ over $M$, a positive $\varepsilon$ and an open neighborhood for $\delta_i$. Choose a local $u_0\in Q_i$ with $Ad(u_0)$ in this neighborhood. Take sufficiently large finite initial matrix stages of $B_i,S$ with remaining factors $B_i^s,S^s$, and put
+\[
+ N=B_i^s\bar\otimes S^s,\qquad Z=N'\cap P,\qquad D_s=(S^s)'\cap S.
+\]
+We may arrange that $b$ has entries in $M_0\otimes D_s$, that $u_0$ belongs to the initial stages, and that $Ad(u u_0)$ belongs to the neighborhood for every unitary $u\in N$. For the last point approximate the finitely many test elements and their images by elements of the initial stages. In $B_i$ we take initial segments on all $q-1$ sequences.
+
+Call an element centered when its expectation onto $Z$ is zero. We have
+\[
+ Z=((B_i^s)'\cap P_0)\bar\otimes D_s.
+\]
+Indeed an element of $(S^s)'\cap P_1$ can be written as a matrix over $D_s'\cap P_1$ using the matrix units of $D_s$. Its matrix coefficients commute with $S$ and are scalar. This gives the formula.
+
+All entries of $U_h$ for $h\notin Irr(L)$ are centered. In fact for $z\in (B_i^s)'\cap P_0$, each column of $U_h(z\otimes1)$ intertwines on $B_i^s$. Taking expectation onto $M_0$ gives zero by Lemma \ref{tail} and outerness on $B_i$. This proves the claim by taking traces. Also all entries of $\widetilde V_k=u_0V_k u_0^*$ for $k\ne1$ are centered, since the expectation onto $P_0\bar\otimes S$ kills them. These assertions apply to adjoints too.
+
+We use Popa's free independence theorem \cite{popa}. In the present setting its consequence is that for any finite list of centered letters there are unitaries $u_m\in N$ with
+\[
+ \lim_m \tau(x_1 u_m^{e_1}\ldots x_p u_m^{e_p})=0
+\]
+for all letters on the list and all $e_i=\pm1$. To check the hypothesis, take weakly null unitaries $w_m$ in $S^s$. Since $D_s$ is finite dimensional, $\|E_{D_s}(x w_m y)\|_2\to0$ for $x,y\in P_1$. The formula for $Z$ gives $\|E_Z(xw_my)\|_2\to0$ for $x,y\in P$, first on elementary tensors and then by approximation. Thus $N$ does not intertwine into $Z$ inside $P$, by Popa's criterion \cite{criterion}.
+
+For clarity, use the constant sequence of inclusions $N\subset P$ in the ultraproduct theorem. The commutant of $N^\omega$ in $P^\omega$ is $Z^\omega$ by the estimate
+\[
+ \|x-E_Z(x)\|_2\leq\sup_{w\in\mathcal U(N)}\|xw-wx\|_2,
+\]
+which follows by convex averaging. Apply the theorem to the span of the constant centered letters and use a Haar unitary in the resulting diffuse abelian algebra. Lifting it to a sequence of unitaries and taking a diagonal subsequence gives the asserted limits.
+
+It remains to supply the letters at the ends of the word. There are $2$ tests.
+
+\smallskip
+\noindent
+(1) For $A_i$ take a unitary matrix basis on a finite part of $S^s$ as in Lemma \ref{average}. Each nonidentity basis element $a$ is centered, as is $a^*z$ for $z\in P_0\otimes D_s$, by the formula for $Z$.
+
+\smallskip
+\noindent
+(2) For $B_{ji}$ with $j\in F-J$ and $j\not\sim i$ take the finite group of products of $X_{jm}$ on a long unused segment of the sequence for $\{\ell(i),\ell(j)\}$. Take this segment beyond the stages used for $u_0,b$ and the neighborhood. A nonidentity product $a$ contains some $X_{jm}$. Conjugation by $X_{im}\in N$ changes the sign of $a$. The old action fixes this entire segment, since no vertex of $I$ uses that pair of colors. In particular $X_{im}$ commutes with the entries of all $U_h$, and with the entries of $b$. Thus $a$ and $a^*z$ are centered for every $z$ in the algebra generated by these entries and their adjoints. Indeed conjugation by $X_{im}$ fixes $Z$ pointwise and changes the sign of both expressions.
+
+\smallskip
+In both cases $a$ commutes with $b$ entry by entry and with the old implementing matrices. For $\delta_i=Ad(uu_0)$ the word is implemented by
+\[
+ W=U_{h_0}u\widetilde V_{k_1}u^*U_{h_1}\ldots
+ U_{h_{l-1}}u\widetilde V_{k_l}u^*U_{h_l},
+\]
+with each matrix using its own representation leg. In $\tau(b^*WaW^*ba^*)$ the last $U_{h_l}$ cancels against its adjoint. Expand in entries and cycle the outside terms together. The letters between successive $u,u^*$ are entries of the $\widetilde V_k$, interior $U_h$, their adjoints, the middle letter $a$ and an outside letter $a^*z$ with $z$ a product of entries of $U_{h_0}^*b$ and their adjoints. These are precisely the centered letters just verified. In the second test $a$ need not belong to $N$.
+
+Choose the finite group large enough that $\|b\|_2^2/|\mathcal U|<\varepsilon$. With $u=u_m$ from the free independence assertion all nonidentity terms tend to zero. The identity term contributes $\|b\|_2^2/|\mathcal U|$. This proves the desired density for each test. Taking the countable intersections for each $i$, and then intersecting over $i\in J$, completes the induction.
+\end{proof}
+
+In test (2) it suffices to find arbitrarily large finite groups inside the indicated factor with small projection on each prescribed column. The solution space for the whole factor is contained in each of these finite solution spaces. In particular the abelian nature of the test group causes no loss.
+
+\section{Simultaneous equivariance}
+
+We now use the same automorphism at all vertices of a given label. The levels of Proposition \ref{spins} allow us to identify the individual factors without making any choice involving the neighbors. We first record the effect of an inner change of a parameter.
+
+\begin{lem}\label{inner}
+Suppose that the vertex actions are changed by conjugating each of them by an inner automorphism of the ambient factor, and that both families give graph product actions. For each tensor word in the vertex representations, outerness on any given subalgebra is unchanged.
+\end{lem}
+\begin{proof}
+For a single block $\beta$ the change by $Ad(u)$ gives
+\[
+ (Ad(u)\otimes id)\beta\,Ad(u^*)=Ad((u\otimes1)\beta(u^*))\beta.
+\]
+If $Ad(V)\beta$ and $Ad(W)\gamma$ replace $2$ successive blocks, the new composition differs from the original by conjugation on the output by $(V\otimes1)(\beta\otimes id)(W)$, with the appropriate legs. Thus the new column equation is equivalent to the old one by left multiplication by a unitary.
+\end{proof}
+
+We apply this observation to irreducibles using the fact that each is equivalent to a reduced tensor word in vertex irreducibles \cite{cf}. For a compression of an arbitrary word, conjugation on the output alone would not justify the same conclusion.
+
+Let $\mathcal L$ be a countable set of labels. At label $l$ choose a strictly outer action on $A(l)\simeq R$. Fix an auxiliary copy $C$ of $R$ with infinitely many matrix sites of size $q$ for every power of $2$. Use countably many disjoint families of levels for each such $q\geq2$, a family consisting of infinitely many levels for every unordered pair of different colors from $\{1,\ldots,q\}$. This indexing is common to all graphs.
+
+For a nonempty labeled graph $X$ form $M_X$ from the private copies $A_i,C_i$ and all the level algebras of $X$, using tensor products between different levels and between the private factors and the levels. Thus $M_X\simeq R$. At $i$ let $T_i$ be the tensor factor generated by $A_i,C_i$ and the named matrices of $i$ on all levels. It is canonically identified with
+\[
+ T(l)=A(l)\bar\otimes C\bar\otimes\left(\bar\bigotimes_{\rm levels}M_2(\mathbb C)\right)
+\]
+for the label $l$ of $i$. Use as parameter space $\mathcal P=\prod_{l\in\mathcal L}Aut(T(l))$. For $\vartheta\in\mathcal P$ conjugate the given action at $i$ by the copy of $\vartheta_l$ on $T_i$, extending by the identity on the commutant. The action at $i$ initially uses just $A_i$.
+
+\begin{thm}\label{simultaneous}
+There is a dense $G_\delta$ in $\mathcal P$ for which, on every nonempty countable labeled graph, each irreducible involving $i$ is outer on $A_i$. These actions commute with relabeling by label preserving isomorphisms and restrict compatibly to all induced subgraphs.
+\end{thm}
+\begin{proof}
+For a finite induced subgraph $F$, $M_F$ is a tensor factor of $M_X$ by the splitting at each level. The action belonging to a vertex in $F$ restricts to the prescribed action on $M_F$ and is the identity on its complementary factor. This follows first for local inner parameters and then by continuity. Thus the desired outerness passes from $M_F$ to $M_X$ by slicing. Since there are only countably many finite labeled graphs up to isomorphism, it suffices to prove density for one finite graph $F$ and one column test there.
+
+Fix a reduced word $\rho$ involving $i$, a local column $b$ over $M_F$, a number $\varepsilon>0$ and a basic open set in $\mathcal P$. Choose local inner parameters $Ad(u_l)$ in this set. We use only the finitely many labels of $F$ and the specified coordinates of the open set. Take a matrix stage at each such label large enough to contain $u_l$ and local approximations to the neighborhood tests and their images. Agreement with $Ad(u_l)$ on this stage suffices to stay in the open set.
+
+Choose a power $q$ of $2$ greater than $|F|$ with $\binom{|F|}{2}\|b\|_2^2/q<\varepsilon/2$. Choose an unused family of levels for $q$ and an unused $M_q(\mathbb C)$ in $C$, disjoint from all these data, including $b$. For each label $l$ and color $c$ consider an independent automorphism $\delta_{lc}$ of
+\[
+ A(l)\bar\otimes
+ \left(\bar\bigotimes_{c'\ne c}\ \bar\bigotimes_{m\geq1}
+ M_2(\mathbb C)_{\{c,c'\},m}\right),
+\]
+using just the chosen family. At vertex $j$ of color $c$ this is exactly $Q_j$ of Theorem \ref{independent}. For a fixed injection $\ell$ on $F$, the choices of $\delta_{l(j),\ell(j)}$ at the vertices use different coordinates, even if all labels are equal. We therefore have a dense $G_\delta$ of parameters giving outerness on $A_i$ for that word. Take the intersection for all injections.
+
+We can make each chosen $\delta_{lc}$ fix the old matrix stage in $A(l)$ pointwise, by postcomposing with an inner automorphism of its domain. Indeed the images of the matrix units can be conjugated back to the original ones. Lemma \ref{inner} preserves all the required assertions. The same lemma allows us to postcompose at the vertices by the old $Ad(u_l)$, which can involve arbitrary old levels.
+
+For these choices fix one sufficiently large test stage of $A_i$ so that every injection gives $f_{\mathcal U}<\varepsilon/2$, including the postcomposition by the old parameters. Approximate the $\delta_{lc}$ fixing the old private stage by $Ad(w_{lc})$ with local unitaries in the commutant of that stage in their domains. This is possible by applying inner approximation on its complementary factor. Keep the finite list of strict inequalities.
+
+Let $p_c$ be the diagonal minimal projections of the reserved $M_q(\mathbb C)$. At label $l$ use the single parameter
+\[
+ Ad\left(u_l\sum_{c=1}^q p_c w_{lc}\right).
+\]
+It agrees on the old stage with $Ad(u_l)$. For any coloring, the projection specifying its colors is fixed by all the vertex blocks. On elements omitting the reserved matrices the block in that corner uses just $u_{l(j)}w_{l(j),\ell(j)}$ at $j$, with the factors identified at the vertex. This follows by multiplication of the orthogonal projections, since the initial action fixes the reserved matrices and none of the individual unitaries uses them. It holds for a product of blocks as well. Averaging over the colors now gives $f_{\mathcal U}<\varepsilon$, since the noninjective colorings have proportion at most $\binom{|F|}{2}/q$ and each costs at most $\|b\|_2^2$. The test was on $A_i$, which does not use any of the color projections.
+
+This proves density. The Baire argument and the finite subgraph reduction finish the proof. A graph isomorphism transports the named generators and the private factors, and acts identically in the coordinates defining $T(l)$. This proves the covariance assertion.
+\end{proof}
+
+In particular we can put the permutation topology on the group of all label preserving symmetries. The resulting action on $M_X$ is continuous in the pointwise $2$-norm topology, since a local element uses just finitely many named vertices. The same construction allows an infinite stabilizer to move infinitely many nonneighbors of a fixed vertex.
+
+\section{Crossed products and models}
+
+Let a countable group $\Gamma$ act on the labeled graph by label preserving permutations. The group may have a kernel. The compact crossed product in the sense of Wang \cite{wang} has polynomial algebra generated by $Pol(G_X)$ and group-like unitaries $u_g$ implementing the permutations. Its irreducibles and tensor products are
+\[
+ v u_g,\qquad (v u_g)\otimes(w u_h)=(v\otimes g(w))u_{gh}.
+\]
+Indeed each homogeneous coalgebra is a copy of the coalgebra of $G_X$. The Haar trace is the Haar trace on the identity coefficient and zero on all other degrees.
+
+\begin{thm}\label{cross}
+The dual of $G_X\rtimes\Gamma$ acts strictly outerly on $R$ if and only if every vertex dual does. In this case the compact crossed product acts minimally on a finite factor with fixed point algebra $R$.
+\end{thm}
+\begin{proof}
+Necessity follows by restriction. Take the action $\alpha$ of Theorem \ref{simultaneous} and the geometric action $s$ on $M_X$. Add a tensor factor $B=\bar\bigotimes_{\Gamma}R$ with its ordinary Bernoulli shift $\sigma$. The formula
+\[
+ \beta_{v u_g}=(\alpha_v\otimes id_B)(s_g\otimes\sigma_g)
+\]
+with the representation leg placed last gives an action by covariance and the product formula. For $g\ne e$ restrict a column equation to $B$. Each slice over $M_X$ intertwines $\sigma_g$ with the identity. To see directly that it vanishes, use trace zero unitaries in successively later matrix sites of the identity copy of $R$. These and their translates lie in distinct tensor factors and commute with any given local approximation of the column for all sufficiently late sites. The squared norm of the difference of the $2$ products tends to twice the squared column norm. For $g=e$ use slicing on $B$ and strict outerness of $\alpha$. This also covers the empty graph by omitting the vertex action.
+
+The dual compact action on the crossed product by $\beta$ has fixed algebra $R$ and scalar relative commutant by strict outerness. It is faithful because the implementing matrices transform by all the irreducibles. This is the minimal action of \cite{products,previous}.
+\end{proof}
+
+The auxiliary Bernoulli factor can be omitted whenever each $g\ne e$ moves infinitely many vertices. For a fixed word take a sequence of distinct moved vertices outside its support and the inverse image of that support under $g$. Trace zero unitaries at these private sites and their translates lie in distinct tensor factors and eventually commute with every local approximation of a column. The same squared norm calculation applies. This covers the translations and both reflections of the integer line.
+
+There is also a version with exact preservation of matrix algebras. We mean preservation of the algebraic union, with no requirement that a block preserve a specified finite stage.
+
+\begin{prop}
+If at each label the action preserves a weakly dense increasing union of unital full matrix algebras, the actions in Theorems \ref{simultaneous} and \ref{cross} can be chosen to preserve such a union, with the graph permutations preserving it too.
+\end{prop}
+\begin{proof}
+Use the successive matrix relative commutants as sites at each label. Use local named generators at finitely many vertices and levels for the other sites. Enlarging to include all named matrices at those levels for a common finite set of vertices gives a full matrix stage. The splitting in Proposition \ref{spins} for a single vertex uses only local elements.
+
+Use automorphisms of the local union with the topology of eventual exact agreement on each stage in both directions. This group is completely metrizable by taking distance $2^{-m}$ for the largest stage $m$ of agreement in both directions, starting at the scalars. A Cauchy sequence determines mutually inverse maps by eventual equality. These automorphisms preserve the unique trace and extend normally. Convergence implies pointwise $2$-norm convergence on the closure by approximation.
+
+In the density proof of Theorem \ref{simultaneous} take an initial stage containing the prescribed domain and the inverse image of the prescribed inverse domain. The given automorphism on this stage is implemented by a local unitary, since its image and the stage itself lie in a larger full matrix algebra. Include the implementing unitary and both stages in the old data. The final parameter agrees exactly there with the local inner one, as required. The intermediate use of Theorem \ref{independent} is in the ordinary topology because only strict finite inequalities are needed before the local approximation. Baire's theorem applies to the stronger topology. The extra shift in Theorem \ref{cross} permutes matrix sites, proving the last claim.
+\end{proof}
+
+For the complete graph we can compare the action theorem to the more restrictive problem of finding inner faithful models. A model is a unital $*$-homomorphism from the full algebra to $R$ which does not factor through a proper compact quantum subgroup. By \cite{products} existence is equivalent to the existence of an injective $*$-homomorphism of the polynomial algebra into $R$, allowing a change of representation.
+
+\begin{prop}
+Suppose $Pol(K)$ is noncommutative. For the regular permutation action, $K^\Gamma\rtimes\Gamma$ has an inner faithful model in $R$ if and only if $K$ has such a model and $\Gamma$ is amenable.
+\end{prop}
+\begin{proof}
+Embed the polynomial algebra into $R$. At the identity site the von Neumann algebra generated by the image is noncommutative, so choose $2$ noncommuting unitaries in it and let $B$ be the group they generate. The translating unitaries carry them to copies commuting at distinct sites. We obtain a homomorphism $B\wr\Gamma\to\mathcal U(R)$ faithful on the original lamp. For nonamenable $\Gamma$ this contradicts the result of \cite{wreath} that every such homomorphism kills the commutators of the lamps. The restriction to the identity site also gives the model of $K$.
+
+Conversely tensor an embedding of $Pol(K)$ over $\Gamma$ and take the ordinary crossed product by the amenable group. This finite algebra is hyperfinite and embeds in $R$, as recalled in \cite{wreath}. The algebraic crossed product embeds by uniqueness of the Fourier coefficients.
+\end{proof}
+
+For example, the Kac-Paljutkin quantum group over $F_2$ gives strict outerness without a model. One can also start with the bicrossed product of \cite{products}. It has no nontrivial one-dimensional representations and no inner faithful model, and its dual acts strictly outerly on $R$. With this choice at the vertices, even a single vertex precludes a model for the whole graph product or its crossed product, by restriction of an embedding of the polynomial algebra.
+
+\section{Reflections of the line}
+
+Let $D$ be any subset of the positive integers. Put a copy of $K$ at each integer and let $G_D$ be the graph product for
+\[
+ i\sim j\ \Longleftrightarrow\ |i-j|\in D.
+\]
+Write $a(i)=1-i$, $b(i)=-i$, $t=ab$. The reflections generate the infinite dihedral group $\Gamma$, and $t$ is translation by one. Both reflections preserve the graph. Use the compact quantum group
+\[
+ H_D=G_D\rtimes\Gamma.
+\]
+We write $a,b,t$ also for the group-like unitaries, and $v_i$ for the copy at $i$ of a representation $v$ of $K$. In particular $b v_0=v_0 b$.
+
+Suppose that $\widehat K$ acts strictly outerly on $R$ and choose a strictly outer action $\alpha$ of $\widehat H_D$ on $R$ by Theorem \ref{cross}. Denote the $2$ involutive automorphisms by $\alpha_a,\alpha_b$. For an irreducible $v$ of dimension $n\geq2$ consider the inclusion
+\[
+ N=R^{\alpha_a}\ \longrightarrow\ M=M_n(T),\qquad
+ x\mapsto\alpha_{v_0}(x),\qquad T=R\rtimes_{\alpha_b}\mathbb Z_2.
+\]
+We write the matrix leg first in the target. Both automorphisms are outer by Lemma \ref{column}, so both endpoints are hyperfinite factors. This construction has a fixed point at one end and a crossed product at the other, as in Bisch and Haagerup \cite{bh}. The middle map is a block of the quantum action.
+
+We give the bimodule computation to specify the order of the tensor products, which depends on the left action convention, as in \cite{fixed}. For a representation $w$ of $H_D$ write $U(w)$ for the $R$-$R$ bimodule of columns over $L^2(R)$ with left action $\alpha_w$ and ordinary right action. Products of bimodules are relative tensor products over the common factor.
+
+\begin{lem}\label{modules}
+We have $U(w)U(z)\simeq U(z\otimes w)$ and $\overline{U(w)}\simeq U(\bar w)$. The multiplicity of the trivial bimodule in $U(w)$ is $\dim Fix(w)$. For irreducible $w$ the bimodule is irreducible and has dimension $\dim H_w$.
+\end{lem}
+\begin{proof}
+On bounded columns $\xi,\eta$ the product sends $\xi\otimes\eta$ to the column with blocks $\alpha_z(\xi_i)\eta$. The balancing relation and the inner product formula follow from multiplicativity and the adjoint rule for $\alpha_z$. Using the coordinate columns for $\xi$ gives surjectivity. The left action is $(\alpha_z\otimes id)\alpha_w$, giving the stated order. The scalar evaluation and coevaluation maps for the conjugate representation give the conjugate equations under this product, with order reversed. Thus these are bifinite bimodules with the indicated conjugates.
+
+A central vector is exactly a column as in Lemma \ref{column}. Decompose $w$ into irreducibles and use the lemma and factoriality. By Frobenius reciprocity this gives $\dim Hom(U(w),U(z))=\dim Hom(w,z)$, in particular irreducibility. The right dimension is the number of entries of a column, and the conjugate has the same right dimension. This gives the dimension assertion.
+\end{proof}
+
+For the Jones tower $N\subset M=M_0\subset M_1\subset\ldots$ put $p_k(D)=\dim(N'\cap M_{k-1})$ for $k\geq1$ and $p_0(D)=1$. Denote the character of $\bar v\otimes v$ at site $i$ by $Y_i$. It is a positive element with $h(Y_i)=1$.
+
+\begin{thm}\label{moments}
+The inclusion above is irreducible of index $4n^2$. Its positive box dimensions are
+\[
+ p_k(D)=h\left(\big(Y_0(1+b)(1+a)\big)^k\right)
+\]
+for every $k\geq1$, with the Haar trace of $H_D$.
+\end{thm}
+\begin{proof}
+Put $X={}_N L^2(R)_R$ and $W={}_R L^2(T)_T$. After the matrix Morita equivalence on the right, the inclusion bimodule becomes
+\[
+ Z=X U(v_0) W.
+\]
+Indeed cutting on the right by a first diagonal matrix unit gives the column of $n$ copies of $L^2(T)$, with the indicated left action. The matrix equivalence cancels in $Z\bar Z$. In the usual bimodule description of the basic construction of Jones \cite{jones}, $p_k$ is the multiplicity of the unit in $(Z\bar Z)^k$. Equivalently it is the dimension of the endomorphism algebra of the alternating product of length $k$ starting with $Z$, by bending the second half of the product using Frobenius reciprocity. This is the count of walks of length $2k$ returning to the root of the principal graph.
+
+We have
+\[
+ \bar X X=1\oplus U(a),\qquad W\bar W=1\oplus U(b).
+\]
+For the first equality the basic construction of $R^{\alpha_a}\subset R$ is $R\rtimes_{\alpha_a}\mathbb Z_2$, with Jones projection $(1+u_a)/2$. For the second, decompose $L^2(T)$ over $R$ by its $2$ Fourier coefficients. Thus $X,W$ have dimension $\sqrt2$, and the square of the dimension of $Z$ gives index $4n^2$.
+
+By cyclic Frobenius reciprocity the multiplicity can be taken over $R$, in the $k$-th power of
+\[
+ (\bar X X) U(v_0) (W\bar W) U(\bar v_0).
+\]
+Reversing the order by Lemma \ref{modules} gives the character $\chi_{\bar v_0}(1+b)\chi_{v_0}(1+a)$. The reflection $b$ fixes $0$, giving the formula. At $k=1$ the only term of degree $e$ uses neither reflection. Its Haar trace is $1$, proving irreducibility.
+\end{proof}
+
+For example, the defining representation of $SU_n$ gives index $4n^2$ for every $n\geq2$. Its function algebra embeds in an abelian subalgebra of $R$ by using Haar measure. The model construction of \cite{previous} gives the required action of the dual. The bimodule computation applies equally to noncommutative $C(K)$.
+
+\section{Reading the commutation distances}
+
+We compare moments by adding one edge at a time. We use $2$ facts about graph products. First, adding edges can only increase the dimension of the fixed space of a tensor word, since the quotient map preserves invariant vectors. Second, only certain cyclic orders of the letters can see the new edge.
+
+\begin{lem}\label{alternation}
+Let $i,j$ be distinct vertices, and change just the edge between them. The Haar trace of a product of vertex elements is unchanged unless the cyclic list of vertices contains $i,j,i,j$ in this order as a subsequence.
+\end{lem}
+\begin{proof}
+Work on the finite set of vertices occurring in the product. If the alternating subsequence is absent, rotate the product to $AB$, where $A$ avoids $j$ and $B$ avoids $i$. Indeed after erasing all other vertices, each of the remaining letters forms at most one cyclic run.
+
+Write $L$ for the product over the vertices other than $i,j$. Orthogonality of the coefficient spaces of distinct irreducibles gives
+\[
+ h(AB)=h(E_L(A)E_L(B)),
+\]
+where $E_L$ keeps the irreducible coefficient spaces of $L$. To see this, project $A^*$ and $B$ in the Haar Hilbert space. Their respective subgraph algebras have just the irreducibles of $L$ in common by the counit retractions. The projections are computed inside the $2$ subgraphs separately, and neither of these subgraphs changes. This proves the assertion.
+\end{proof}
+
+Expand the formula of Theorem \ref{moments} using at each step a choice of $b^\epsilon a^\eta$, with $\epsilon,\eta\in\{0,1\}$. Write $g_0=e$ and $g_l=g_{l-1}b^{\epsilon_l}a^{\eta_l}$. Only $g_k=e$ contributes. Moving the group elements to the right leaves
+\[
+ h(Y_{i_0}Y_{i_1}\ldots Y_{i_{k-1}}),\qquad i_l=g_l(0).
+\]
+These are integer multiplicities. At each step we can stay in place or move by one unit. Indeed if $g(x)=i+\sigma x$ with $\sigma=\pm1$, the new position and sign are
+\[
+ i'=i+\sigma(-1)^\epsilon\eta,\qquad
+ \sigma'=\sigma(-1)^{\epsilon+\eta}.
+\]
+In particular when we move, the new sign is the negative of the direction of motion. At a stay we can choose either sign. Returning to the identity requires both position $0$ and sign $+1$.
+
+\begin{thm}\label{distance}
+For $k\geq1$ the integer $p_k(D)$ depends only on the distances in $D$ up to $[k/4]$. If $D,E$ agree below $d$ and $d\in E-D$, then
+\[
+ p_{4d}(E)-p_{4d}(D)\geq d\,(\dim End(\bar v\otimes v)-1)^2.
+\]
+In particular the first difference occurs at $4d$.
+\end{thm}
+\begin{proof}
+For each closed walk there are only finitely many relevant edges. To see an edge of length $d$, Lemma \ref{alternation} requires $4$ successive passages between the endpoints, cyclically. Each costs at least $d$ steps. This proves the first assertion and allows us at $k=4d$ to ignore all larger distances. Contributions are monotone under addition of edges, by the fixed vector observation applied to the product of the $Y_i$.
+
+At equality the walk makes $4$ straight passages, with no stays. Its directions are a cyclic rotation of
+\[
+ (+1)^d\,(-1)^d\,(+1)^d\,(-1)^d,
+\]
+where powers mean repetition. There are $2d$ different rotations, and exactly $d$ of them end in direction $-1$. Each of these determines a unique choice of the reflections with final sign $+1$ and position $0$. Each extremum is visited twice, in alternating order.
+
+Put $V=\bar v\otimes v=1\oplus V'$ and $m=\dim End(V')=\dim End(V)-1$. We have $\bar V'\simeq V'$ and $V'\ne0$ since $n\geq2$. Select the trivial summand at all intermediate sites and $V'$ at all $4$ visits to the extrema. Without the edge the resulting trace is zero, by freeness of the $2$ vertex algebras and centering. With the edge the trace is $h(\chi_{V'}^2)^2=m^2$ by the tensor product trace. Every other choice of summands has a difference greater than or equal to zero. Summing over the $d$ rotations proves the estimate.
+\end{proof}
+
+For $d=1$ this gives the exact difference $m^2$, since omitting any of the $4$ extremal letters removes the alternation. For the defining representation of $SU_2$ we have $V=1\oplus V'$ with $\dim V'=3$ and $V'$ irreducible. Thus the first edge changes $p_4$ by exactly one.
+
+\begin{cor}
+For every $n\geq2$ the construction gives continuum many different rooted principal graphs of irreducible subfactors of $R$ of index $4n^2$. If the fusion rules at a vertex are computable, the sequence of box dimensions and the set of distances compute one another.
+\end{cor}
+\begin{proof}
+Take $SU_n$ for the cardinality assertion. The rooted walk counts determine the distances by Theorem \ref{distance}. Conversely, for a given $k$, enumerate the finitely many choices of reflections and use just the first $[k/4]$ bits of $D$, putting the remaining bits equal to zero. Expand each product by the graph product rules. Equal vertex letters separated only by neighbors can be brought together and decomposed by fusion. This shortens each resulting term. A nonempty reduced word has zero Haar trace, and the empty word contributes one. To recover the $d$-th bit given the earlier bits, compute the $2$ candidate values at $4d$ and compare with the given dimension.
+\end{proof}
+
+No choice of generators or marking of intermediate subfactors is needed. The use of a vertex irreducible of dimension at least $2$ is essential here. For a one-dimensional representation the character $Y_0$ is $1$ and all the commutation information disappears.
+
+As an example take the defining representation of $SU_2$. We obtain $p_1=1$, $p_2=5$, $p_3=32$. The first $3$ decisions in reconstructing $D$ are given by the following numbers. In the first column we indicate membership of $1,2$ in $D$, in this order.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$D\cap\{1,2\}$ (bits) & $p_4$ & $p_8$ & $p_{12}$ for $3\notin D$ & $p_{12}$ for $3\in D$\\
+\midrule
+$00$ & $231$ & $1062347$ & $7012604550$ & $7012604553$\\
+$01$ & $231$ & $1062349$ & $7013480756$ & $7013480777$\\
+$10$ & $232$ & $1197232$ & $10642539252$ & $10642539300$\\
+$11$ & $232$ & $1197260$ & $10666813404$ & $10666813992$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{moments.py} performs the following calculation. Label the irreducibles occurring at each vertex by their integer spin. At a visit to a vertex multiply by the sum of spin $0$ and spin $1$. Move the latter letter to the left past commuting sites. If it reaches a letter of spin $j$ at the same vertex, replace the pair by the sum of spins $j-1,j,j+1$, deleting spin $0$. Order commuting letters by taking the smallest available vertex at each step. Keep the final position and sign for the next multiplication. To compute degree $k$ it suffices to expand up to degree $[(k+1)/2]$, since the multiplicity of the unit in a product is the scalar product of the multiplicity lists after conjugating one of them.
+
+For instance, if both shorter distances are present, adding distance $3$ changes $p_{12}$ by $588$. Each of the $3$ rotations contributes $14^2$. The $2$ intermediate sites commute with both ends and with each other, and each occurs $4$ times. At each such site $h(Y^4)=14$, by the spin rule. If neither shorter distance is present the change is just $3$.
+
+As a second example take the standard representation of $S_3$. Here $V=1\oplus{\rm sgn}\oplus v$, so $m=2$. Adding distance $1$ changes $p_4$ from $603$ to $607$. Adding distance $2$ changes $p_8$ by $8$ if $1$ is absent and by $344$ if $1$ is present. In the latter case the intermediate site contributes $h(Y^4)=(2^8+2)/6=43$. These numbers can be computed with the same algorithm using the $3$ irreducibles of $S_3$.
+
+\section{The case of index 8}
+
+We give the precise reconstruction statement for the group of Nicoara and Popa \cite{np}. This illustrates the difference between the information in the individual box dimensions and that in their growth rate.
+
+Let $W_D$ have generators $z_i$, $i\in\mathbb Z$, and relations
+\[
+ z_i^2=1,\qquad [[z_i,z_j],z_l]=1,\qquad
+ [z_i,z_j]=1\quad\text{for }|i-j|\in D,
+\]
+where the first $2$ relations hold for all indices. In $W_D\rtimes\Gamma$, with the same reflections $a,b$ as before, put
+\[
+ H=\langle z_0,b\rangle,\qquad L=\langle a\rangle.
+\]
+These groups have orders $4,2$. Denote by $q_k(D)$ the positive box dimensions of the corresponding Bernoulli group inclusion $R^H\subset R\rtimes L$. By the group formula in \cite{bh,np} these count products of $k$ successive pairs from $L\times H$ which give the identity. Cyclically moving the first letter to the end, we can count products of the form
+\[
+ \prod_{l=1}^k z_0^{\alpha_l} b^{\varepsilon_l}a^{\eta_l},\qquad
+ \alpha_l,\varepsilon_l,\eta_l\in\{0,1\}.
+\]
+Thus we have exactly the walks used in Theorem \ref{distance}, with the additional choice of marking any subset of the visits. A mark at $i$ inserts $z_i$ into the word in $W_D$.
+
+\begin{prop}
+If $D,E$ agree below $d$ and $d\in E-D$, then
+\[
+ q_k(D)=q_k(E)\quad(k<4d),\qquad q_{4d}(E)-q_{4d}(D)\geq d.
+\]
+In particular the unweighted rooted graph in the index $8$ construction recovers the full set of distances.
+\end{prop}
+\begin{proof}
+A word in the $z_i$ is trivial precisely when every letter occurs an even number of times and for every $i<j$ with $j-i\notin D$ the number of occurrences of $z_j$ before $z_i$, counted over all pairs of positions, is even. Indeed the commutators are central of order at most $2$, so sorting proves sufficiency. Necessity follows by mapping one generator to the generator of $\mathbb Z_2$, or a noncommuting pair to $2$ noncommuting reflections of the dihedral group of order $8$, killing the other generators in each case.
+
+Once the letter counts are even, cyclic rotation preserves all the inversion parities. If a pair of letters does not alternate cyclically as a subsequence, we can rotate so that all occurrences of the first precede all occurrences of the second, after erasing other letters. The associated parity is then even. A parity test at distance $d$ can therefore affect the answer only after $4$ passages of length at least $d$.
+
+At length $4d$ we can discard all longer distances. Adding distance $d$ removes tests, so there is no cancellation. For each of the $d$ rotations in the proof of Theorem \ref{distance} mark just the $4$ visits to the endpoints. The alternating word fails exactly the parity test for those endpoints. This proves the bound.
+\end{proof}
+
+The parity tests are effective, so the sequence $(q_k)$ and $D$ compute one another. The first jump is $1$ at $k=4$. At $k=8$ the jump for distance $2$ is $4$ or $16$ according as distance $1$ is absent or present. The program \texttt{checks.py} computes these numbers and the $S_3$ example.
+
+The norm stays equal to $\sqrt8$, as observed by Nicoara and Popa \cite{np}. Indeed $W_D$ is locally finite by the collection argument and the dihedral quotient is amenable, so the result follows from Bisch and Haagerup \cite{bh}.
+
+For a symmetric generating probability on a countable group, Kesten's results \cite{kesten,banach} give strict increase of the walk norm under a quotient exactly when the kernel is nonamenable. Here the normalized subgroup averages give such a probability $\mu=e_H e_L e_H$. By cyclicity, $q_k(D)=8^k\tau(\mu^k)$ for the group trace $\tau$, so the squared graph norm is $8\|\mu\|$. For $D\subset E$ the quotient preserves the walk and its kernel lies in the locally finite group $W_D$.
+
+\section{Norm of the principal graph}
+
+Put $Y=\chi_v^*\chi_v$ and $s=\|\chi_v\|_{C_r(K)}$, so $\|Y\|=s^2$. We distinguish this norm from the dimension $n$ throughout. All norms of elements of polynomial algebras are taken in the reduced completion.
+
+\begin{lem}\label{char}
+For every irreducible $v$ of dimension $n\geq2$ we have $2\leq s\leq n$. Moreover $s=n$ precisely when the compact quantum group generated by the coefficients of $\bar v\otimes v$ is coamenable.
+\end{lem}
+\begin{proof}
+Consider the bipartite graph on $2$ copies of $Irr(K)$, joining $w$ in the first copy to $z$ in the second with multiplicity $\dim Hom(z,v\otimes w)$. By Frobenius reciprocity the reverse step is tensoring on the left by $\bar v$. Thus the number of walks of length $2k$ returning to $1$ in the first copy is $h(Y^k)$. Its $2k$-th root tends to $s$ by faithfulness of the reduced Haar trace.
+
+This limit equals the adjacency norm on the root component. Indeed it dominates the Perron eigenvalue of each finite connected subgraph containing the root, by counting walks there. These eigenvalues exhaust the norm by finite support approximation, and the reverse bound is immediate. A finite root component here has a positive eigenvector of dimensions with eigenvalue $n$. An infinite component contains arbitrarily long paths, whose norms tend to $2$. This gives the lower bound, and the upper bound follows from unitarity.
+
+The Hopf $*$-algebra generated by the coefficients of $\bar v\otimes v$ inherits the Haar trace and hence the reduced norm of $Y$. The generating representation has dimension $n^2$ and positive character $Y$. Apply the quantum Kesten criterion of Skandalis \cite{representations} to $\bar v\otimes v$. See also B\'edos, Murphy and Tuset \cite{bmt}.
+\end{proof}
+
+Write $\lambda_D$ for the norm of the adjacency matrix of the principal graph and put
+\[
+ P=\frac{1+a}{2},\qquad Q=\frac{1+b}{2},\qquad C_j=\frac{Y_j}{s^2}.
+\]
+In the Haar von Neumann algebra of $H_D$, $P,Q$ are projections, $C_j$ are positive contractions of norm $1$ and trace $1/s^2$, and $QC_0=C_0Q$.
+
+\begin{prop}\label{norm}
+The normalized squared norm is given by
+\[
+ \frac{\lambda_D^2}{4s^2}=\|P C_0 Q P\|=\|\sqrt{C_0}Q P Q\sqrt{C_0}\|.
+\]
+This quantity is nondecreasing under addition of distances.
+\end{prop}
+\begin{proof}
+The rooted walk argument of Lemma \ref{char} gives $\lambda_D^2=\lim_k p_k(D)^{1/k}$. By the trace property, Theorem \ref{moments} gives
+\[
+ (4s^2)^{-k}p_k(D)=h((P C_0 Q P)^k).
+\]
+The operator is positive and the trace faithful. The second formula follows by interchanging a product and its adjoint in the squared norm. Monotonicity follows from that of the individual summands in the walk expansion.
+\end{proof}
+
+We give estimates from a commuting interval and from a single missing edge. The first is a finite path calculation. For the second we use the elementary geometry of $2$ free algebras.
+
+\begin{lem}\label{freebound}
+In the Haar algebra of $2$ nonadjacent vertices let $L_i$ project onto the reduced words beginning at vertex $i$, for either vertex $i$. For a positive contraction $C$ in the $i$-th algebra one has
+\[
+ \|\sqrt C(1-L_i)\|=\sqrt{h(C)}.
+\]
+If $E,F$ are projections of the same trace $p\leq1/2$ in the $2$ different algebras, then $\|EF\|\leq2\sqrt{p(1-p)}$.
+\end{lem}
+\begin{proof}
+The pair algebra is a tracial free product. Multiplication by $C-h(C)$ maps $(1-L_i)L^2$ into $L_iL^2$ by the reduced word rule, also on the empty word. This proves the first assertion by compression. For unit vectors $\xi,\eta$ in the ranges of $E,F$, respectively, we have $\|(1-L_i)\xi\|\leq\sqrt p$ and $\|L_i\eta\|\leq\sqrt p$ when $i$ is the first vertex. Here we used orthogonality of the $2$ spaces of initial letters. If $u,w$ denote these $2$ norms, Cauchy-Schwarz gives
+\[
+ |\langle\xi,\eta\rangle|\leq u\sqrt{1-w^2}+w\sqrt{1-u^2}
+ \leq2\sqrt{p(1-p)},
+\]
+as is seen by writing $u,w$ as sines of angles in $[0,\pi/4]$.
+\end{proof}
+
+Put $\delta_D=1-\lambda_D^2/(4s^2)$. The following bounds do not involve the tail of the commutation set.
+
+\begin{thm}\label{bounds}
+If $d\notin D$, then
+\[
+ \delta_D\geq\frac{(1/\sqrt2-1/s)^2}{(2d+1)^2}.
+\]
+If $1,\ldots,d-1\in D$, then $\delta_D\leq\sin^2(\pi/(2(d+1)))$.
+\end{thm}
+\begin{proof}
+For the first bound take a unit vector $\xi=P\xi$ in the Haar Hilbert space, and put $\delta=1-\langle C_0Q\xi,\xi\rangle$. Since $C_0Q\leq C_0,Q$ we have
+\[
+ \|(1-\sqrt{C_0})\xi\|\leq\sqrt\delta,\qquad
+ \|b\xi-\xi\|\leq2\sqrt\delta.
+\]
+As $a\xi=\xi$, $\|t^{-d}\xi-\xi\|\leq2d\sqrt\delta$. Conjugate by $t^d$ to obtain $\|(1-\sqrt{C_d})\xi\|\leq(2d+1)\sqrt\delta$.
+
+Restrict the vector state to the pair algebra at $0,d$. Its positive density has a square root $\eta$ in the pair Hilbert space, a unit vector satisfying the same $2$ estimates for $C_0,C_d$. For $i=0,d$ we obtain by Lemma \ref{freebound}
+\[
+ \|(1-L_i)\eta\|\leq\|(1-L_i)\sqrt{C_i}\|+\|(1-\sqrt{C_i})\eta\|
+ \leq1/s+(2d+1)\sqrt\delta.
+\]
+The sum of the squares on the left is at least one, since $L_0,L_d$ are orthogonal. Taking the infimum gives the lower bound.
+
+For the other bound use the Fourier decomposition into vectors $u_g\eta_g$, with $\eta_g$ in the Haar space of $G_D$. Label the $2$ group elements with $g^{-1}(0)=j$ by
+\[
+ g_j^+=t^{-j},\qquad g_j^-=bt^{-j}.
+\]
+Left multiplication by $b$ interchanges the signs at $j$, and multiplication by $a$ interchanges $(j,+)$ and $(j+1,-)$. Left multiplication by $C_0$ acts as $C_j$ in both coordinates at $j$.
+
+The sites $0,\ldots,d-1$ form a clique. In the tensor product of their algebras there are unit vectors $\eta$ with all $\sqrt{C_j}\eta$ as close as desired to $\eta$, by taking tensor products of approximate maximizing vectors. Use the orthonormal vectors
+\[
+ e_j=2^{-1/2}(u_{g_j^+}+u_{g_j^-})\eta,\qquad 0\leq j<d.
+\]
+They are fixed by $Q$. The compression of $P$ to their span is $\frac12 I+\frac14 A_d$ where $A_d$ is the adjacency matrix of the path on $d$ vertices. Its top eigenvalue is $\cos^2(\pi/(2(d+1)))$, by the sine eigenvector. On this fixed finite list $\sqrt{C_0}$ is arbitrarily close to the identity in its action on the vectors. Use the second formula of Proposition \ref{norm} to conclude.
+\end{proof}
+
+It follows that $\lambda_D=2s$ precisely for the complete graph. In particular $\lambda_D=2n$ precisely when all distances are present and the compact quantum group of Lemma \ref{char} is coamenable. Together these estimates give the order of the deficit for the first missing distance.
+
+\section{Strict monotonicity and continuity}
+
+The group construction of \cite{fixed} uses Kesten's quotient theorem \cite{kesten,banach} to obtain a strictly increasing family of norms. For the quantum group $H_D$ we compare the character of a word at the ends of a missing edge before and after the edge is added. The corresponding vertex algebras change from free to tensor independent.
+
+Denote the Haar traces and reduced norms for $H_D$ by $h_D$ and $\|\cdot\|_D$. Write $T\preceq U$ if $U-T$ is a linear combination of irreducible characters with real coefficients $\geq0$. This order is preserved under multiplication on either side by elements of the cone, by the fusion rules. The Haar trace takes the coefficient of the trivial character.
+
+\begin{lem}\label{cone}
+Let $D\subset E$ and let $\pi:Pol(H_D)\to Pol(H_E)$ be the quotient imposing the additional commutations. If $0\preceq T$, $\pi(T)\preceq U$ and $T,U$ are selfadjoint, then
+\[
+ \|T\|_D\leq\|\pi(T)\|_E\leq\|U\|_E.
+\]
+Only the polynomial quotient is needed in this statement.
+\end{lem}
+\begin{proof}
+A character maps to a character, and the original fixed vectors are still fixed. Thus $h_D(T^{2l})\leq h_E(\pi(T)^{2l})$. The other comparison follows from $0\preceq\pi(T)^{2l}\preceq U^{2l}$. Take $2l$-th roots and use faithfulness of the reduced traces.
+\end{proof}
+
+Consider the character combination
+\[
+ A_D=\tfrac12(1+a)Y_0(1+b)(1+a)=4P Y_0 QP.
+\]
+It is positive in operator order since $Y_0$ commutes with $Q$, and $\|A_D\|_D=\lambda_D^2$ by Proposition \ref{norm}. Its expansion in irreducible characters has coefficients $\geq0$.
+
+\begin{thm}\label{strict}
+For fixed $K,v$, if $D\subsetneq E$ then $\lambda_D<\lambda_E$. Consequently varying the commutation set alone gives continuum many distinct principal graph norms.
+\end{thm}
+\begin{proof}
+Choose $d\in E-D$ and put $B=Y_0Y_dY_0$. We first show that
+\[
+ \|B\|_D<s^6=\|\pi(B)\|_E.
+\]
+For the strict inequality, if $\|C_0 C_d C_0\|_D=1$ there are unit vectors $\xi$ with $\|\sqrt{C_d}C_0\xi\|$ tending to $1$. Then $\|C_0\xi\|$ tends to $1$, so $\|C_0\xi-\xi\|$ tends to zero by positivity and contractivity. Hence $\|\sqrt{C_d}\xi\|$ also tends to $1$. For $j=0,d$ let
+\[
+ E_j=1_{[3/4,1]}(C_j).
+\]
+We obtain $\|(1-E_j)\xi\|\to0$ for both sites. But their common trace is at most $4/(3s^2)\leq1/3$, so Lemma \ref{freebound} gives $\|E_0E_d\|\leq2\sqrt2/3<1$. The pair algebra has the same norm in the ambient algebra by faithfulness of the trace. This is a contradiction.
+
+In $H_E$ the $2$ sites generate a tensor product. In particular
+\[
+ h_E(\pi(B^k))=h(Y^{2k})h(Y^k),\qquad
+ \lim_{k\to\infty}h_E(\pi(B^k))^{1/k}=s^6.
+\]
+Fix $k$ so large that $c=h_E(\pi(B^k))>\|B^k\|_D$. We use this scalar in place of one term of a power of $A_D$.
+
+In character order $A_D$ dominates each of $1/2,a/2,b/2,Y_0/2$ separately, since $Y_0$ contains the unit. As $Y_d=(ab)^dY_0(ba)^d$, taking $m=(4d+3)k$ and $\varepsilon=2^{-m}$ gives $\varepsilon B^k\preceq A_D^m$. Thus
+\[
+ T=A_D^m-\varepsilon B^k+\varepsilon c1
+\]
+is selfadjoint with $0\preceq T$. Moreover $\pi(T)\preceq A_E^m$, since $c$ is exactly the coefficient of the unit in $\pi(B^k)$. In operator order on the original algebra we have
+\[
+ T\geq A_D^m+\varepsilon(c-\|B^k\|_D)1.
+\]
+Consequently Lemma \ref{cone} gives
+\[
+ \lambda_D^{2m}<\|T\|_D\leq\|\pi(T)\|_E\leq\lambda_E^{2m}.
+\]
+Finally enumerate the rationals as $q_1,q_2,\ldots$ and use the chain $D_x=\{j:q_j<x\}$, $x\in\mathbb R$, as in \cite{np}. This family is strictly increasing.
+\end{proof}
+
+For continuity we give an approximation from finite intervals. Write $\nu_D=\lambda_D^2/(4s^2)$ and for a square summable sequence of Hilbert space vectors put
+\[
+ \mathcal E(x)=\sum_{j\in\mathbb Z}\|x_{j+1}-x_j\|^2.
+\]
+In the coordinates $g_j^\pm$ of Theorem \ref{bounds} a vector fixed by $Q$ is given by the same entry $y_j/\sqrt2$ at both signs. The second operator in Proposition \ref{norm} is supported on $Q$. Set $x_j=\sqrt{C_j}y_j$. The action of $a$ on the coordinates gives
+\[
+ \nu_D=\sup_{\|y\|=1}\left(\|x\|^2-\tfrac14\mathcal E(x)\right).
+\]
+Indeed the form of $P$ on the vector with entries $x_j/\sqrt2$ is the sum of $\|x_j+x_{j+1}\|^2/4$. We may take $y$ finitely supported. Write $\nu_{D,L}$ for the same supremum with support in $L$ consecutive sites.
+
+\begin{prop}\label{window}
+For every $L\geq1$ we have
+\[
+ 0\leq\nu_D-\nu_{D,L}\leq\sin^2\frac{\pi}{2(L+1)}.
+\]
+The same upper bound holds for $|\nu_D-\nu_E|$ whenever $D,E$ agree at all distances less than $L$.
+\end{prop}
+\begin{proof}
+The compressed operator is a matrix over the algebra of the induced subgraph on the interval. Its norm is intrinsic by faithfulness of the restricted Haar trace, so it is independent of the location of the interval and depends only on distances below $L$.
+
+Let $f$ be the positive unit sine eigenvector of the path on $L$ sites, extended by zero, and $c=\cos(\pi/(L+1))$. We have $\sum_j f_j f_{j+1}=c$. For the translates $f^{(i)}_j=f_{j-i}$, expansion of the squares gives
+\[
+ \sum_i\mathcal E(f^{(i)}x)=c\mathcal E(x)+2(1-c)\|x\|^2.
+\]
+The sum of $\|f^{(i)}y\|^2$ is $1$. Applying the compressed bound to every translate and adding gives
+\[
+ \|x\|^2-\tfrac14\mathcal E(x)\leq \nu_{D,L}+\tfrac12(1-c).
+\]
+Take the supremum. When $2$ compressed norms agree, both full norms lie in the same interval of length $(1-c)/2$.
+\end{proof}
+
+For the complete graph $\nu_D=1$ and $\nu_{D,L}=\cos^2(\pi/(2(L+1)))$. The upper bound on the compression follows from the path eigenvalue and $\|x\|\leq1$, and the reverse bound from the commuting interval test in Theorem \ref{bounds}. Thus the approximation error is exact in this example.
+
+\section{The free case}
+
+The smallest norm for given $K,v$ occurs at $D=\emptyset$ by Theorem \ref{strict}. Here the $2$ reflections give a free product decomposition, which makes the calculation possible from the law of $Y$ alone.
+
+For a variable $T$ of nonzero mean use the moment series and the $S$-transform
+\[
+ \psi_T(z)=\sum_{k\geq1}h(T^k)z^k,\qquad
+ S_T(w)=\frac{1+w}{w}\psi_T^{-1}(w),
+\]
+where the inverse is for composition. Put $\psi(z)=\sum_{k\geq1}p_k(\emptyset)z^k$.
+
+\begin{prop}\label{free}
+The inverse of the moment series for the empty commutation set is
+\[
+ \psi^{-1}(w)=\frac{w(1+w)}{(1+2w)^2}\,S_Y(2w).
+\]
+In particular only the moments at one vertex enter this formula.
+\end{prop}
+\begin{proof}
+With $\mathbb Z_2$ identified with its dual, we have
+\[
+ H_\emptyset=(K\times\mathbb Z_2)*\mathbb Z_2.
+\]
+Indeed $K_0,b$ generate the first factor and $a$ the second. Conversely inside the free product define the copy at $j$ by conjugating the first copy by $(ab)^j$. Since $b$ commutes with the first copy and inverts $ab$, these copies have the required covariance. There are no further graph relations. This gives inverse maps on polynomial algebras.
+
+Thus $X=Y_0(1+b)$ and $Z=1+a$ are free in the Haar trace. The projections $(1+b)/2,(1+a)/2$ both have trace $1/2$ and the first is tensor independent of $Y_0$. Hence $\psi_X(z)=\psi_Y(2z)/2$ and $\psi_Z(z)=z/(1-2z)$. It follows that
+\[
+ S_X(w)=\frac{1+w}{1+2w}S_Y(2w),\qquad S_Z(w)=\frac{1+w}{1+2w}.
+\]
+By Theorem \ref{moments} we have $\psi=\psi_{XZ}$. The multiplication theorem of Voiculescu \cite{voiculescu} gives the result.
+\end{proof}
+
+Consider now the defining representation of $SU_2$. Tensoring by it gives the half-line on the irreducibles, by the Clebsch-Gordan formula. Thus $h(Y^k)$ counts paths of length $2k$ from the endpoint back to itself, giving the Catalan number $\binom{2k}{k}/(k+1)$.
+
+\begin{thm}\label{minimum}
+For the defining representation of $SU_2$ we have
+\[
+ p_k(\emptyset)=\frac1k[w^{k-1}]\left(\frac{(1+2w)^3}{1+w}\right)^k,\qquad
+ \lambda_\emptyset^2=6\sqrt3.
+\]
+The same formulas hold for the fundamental representations of $O_n^+$ and $U_n^+$, $n\geq2$. At each index $4n^2$ the minimum of $\lambda_D^2$ over all the choices of $K,v,D$ in this construction is $6\sqrt3$.
+\end{thm}
+\begin{proof}
+For the Catalan moments $\psi_Y=z(1+\psi_Y)^2$, hence $S_Y(w)=1/(1+w)$. Proposition \ref{free} gives
+\[
+ \psi^{-1}(w)=f(w)=\frac{w(1+w)}{(1+2w)^3}.
+\]
+Lagrange inversion gives the coefficient formula. The derivative of $f$ has numerator $1-2w-2w^2$ over $(1+2w)^4$. Its first positive zero is $w_0=(\sqrt3-1)/2$, with $f(w_0)=1/(6\sqrt3)$. The real inverse extends analytically along the positive axis up to this value and has a singularity there, since the derivative vanishes. By positivity of the coefficients and Pringsheim's theorem this is its radius of convergence. Taking roots gives the squared norm.
+
+For $O_n^+$ the fundamental character is semicircular and for $U_n^+$ it is circular \cite{orthogonal,unitary}, in both cases with $h(\chi_v^*\chi_v)=1$. Thus $Y$ has the same Catalan moments and $s=2$. In fact all the box dimensions agree with those of $SU_2$ for the same $D$. To see this, expand products of vertex polynomials in $Y$ by subtracting their means. For a centered word bring together any $2$ letters at the same site separated only by commuting sites and repeat with the resulting shorter product. A nonempty reduced centered word has trace zero. This uses only the individual laws and the graph.
+
+The actions used here exist for all $n\geq2$. By Chirvasitu \cite{chirvasitu} the polynomial algebras of $O_n^+,U_n^+$ are residually finite dimensional. Exhaust each by finite dimensional vector spaces and choose finitely many matrix representations separating each space, by successively decreasing the common kernel there. Realize the resulting countable family in mutually orthogonal corners of $R$ summing to $1$. Their direct sum gives a faithful polynomial model in $R$, since each element is bounded in the universal norm. Apply the action construction of \cite{products,previous}.
+
+Finally any $v$ as in the statement of Theorem \ref{moments} gives a morphism $Pol(U_n^+)\to Pol(K)$ taking the fundamental matrix to $v$, since the entrywise conjugate of $v$ is unitary in the Kac case. Use it at every site and keep the reflections fixed. Each fixed vector in a tensor word survives under this map. Thus, for every $D$ and $k$, the box dimension is at least the one for $U_n^+$ with that $D$. By monotonicity the latter is at least the value at $\emptyset$. Taking roots proves the lower bound and the free examples give equality.
+\end{proof}
+
+The coefficient formula recovers the first row of the table with $3\notin D$ through degree $12$. The norm calculation gives the following comparison with finite groups.
+
+\begin{cor}
+For $O_n^+,U_n^+$ with their fundamental representations, $n\geq2$, continuum many norms $\lambda_D$ lie below $2\sqrt{2n-1}$, the minimum for Bisch-Haagerup inclusions $R^H\subset R\rtimes L$ with $|H||L|=4n^2$. For $n\geq3$ this holds for all $D$.
+\end{cor}
+\begin{proof}
+Let $H,L$ act outerly on $R$ and put $h=|H|$, $l=|L|$. Suppose first $h,l\geq2$. By the bimodule computation of Bisch and Haagerup \cite{bh} the box dimensions count alternating products trivial in $Out(R)$. Indeed each product gives an automorphism bimodule and contributes one exactly when that automorphism is inner. Every return in $H*L$ is therefore counted. By the free product calculation in \cite{fixed} the squared norm is at least
+\[
+ (\sqrt{h-1}+\sqrt{l-1})^2
+ =4n^2-\left(\sqrt{(h-1)(l-1)}-1\right)^2\geq4(2n-1),
+\]
+since $1\leq\sqrt{(h-1)(l-1)}\leq2n-1$ by $h+l\geq4n$. Equality is attained by the Bernoulli action of $\mathbb Z_{2n}*\mathbb Z_{2n}$. If a group is trivial the squared norm is $4n^2$.
+
+For both free quantum groups we have $s=2$, so $\lambda_D^2\leq16<4(2n-1)$ for $n\geq3$. At $n=2$ take $D$ disjoint from $\{1,2,3\}$. Proposition \ref{window} with interval length $4$ and Theorem \ref{minimum} give
+\[
+ \lambda_D^2\leq6\sqrt3+16\sin^2(\pi/10)=6\sqrt3+6-2\sqrt5<12.
+\]
+The chain of Theorem \ref{strict} shifted by $3$ gives continuum many norms in this range.
+\end{proof}
+
+\section{The first missing distance}
+
+A commuting interval of $d$ sites gives a lower bound for the norm. For the matching upper bound we combine a Dirichlet estimate with a reduction to commuting projections.
+
+\begin{lem}\label{cuts}
+Suppose $S\subset\mathbb Z$ satisfies $S\cap(S+d)=\emptyset$. For any finitely supported sequence $u$ of Hilbert space vectors and any integer $1\leq m<d/2$ we have
+\[
+ 4\sin^2\frac{\pi}{2(d+4m)}\,\|u\|^2
+ \leq\mathcal E(u)+\frac{2}{m^2}\sum_{j\notin S}\|u_j\|^2.
+\]
+Here $\|u\|$ denotes the norm of the whole sequence in $l^2$.
+\end{lem}
+\begin{proof}
+Call the sites off $S$ forbidden. Every $d+2m$ consecutive sites contain at least $2m$ forbidden sites, since the first $2m$ can be paired with their translates by $d$. Group the forbidden sites in order into batches of $m$, and in each batch choose a site at which $\|u_j\|$ is smallest. Consecutive chosen sites have distance at most $d+2m$, since strictly between them there are at most $2m-2$ forbidden sites.
+
+Cut at the chosen sites, keeping both endpoints on each segment. Extend each end linearly to zero in $m$ steps. The new endpoints are at distance at most $d+4m$. The first Dirichlet eigenvalue on a segment with zero endpoints at distance $l$ is $4\sin^2(\pi/(2l))$, by the sine eigenvector. Apply the corresponding inequality on each extended segment and sum. The original mass is counted at least once and the original edge energy exactly once. An extension at $j$ costs $\|u_j\|^2/m$ and each chosen site is used twice. Minimality in each batch gives the result.
+\end{proof}
+
+We also need to replace a sequence of projections by commuting ones with a bound independent of its length. Commutation at distance at least $2$ prevents errors from accumulating.
+
+\begin{lem}\label{chain}
+Let $B_1,\ldots,B_l$ be projections with $B_i B_j=B_j B_i$ for $|i-j|\geq2$ and $\|B_iB_{i+1}\|\leq\varepsilon\leq1/4$. There are commuting projections $F_i$ in the von Neumann algebra they generate with
+\[
+ F_iF_{i+1}=0,\qquad \|F_i-B_i\|\leq6\varepsilon.
+\]
+Each $F_i$ can be chosen in the von Neumann algebra of the first $i$ projections.
+\end{lem}
+\begin{proof}
+Start with $F_0=0$ and take $F_i$ to be the range projection of $(1-F_{i-1})B_i$. It is orthogonal to $F_{i-1}$, and commutes with the earlier $F_j$ by induction, since these commute with both factors. Put $t_i=\|F_{i-1}B_i\|$. For $\xi$ in the range of $B_i$ we have
+\[
+ \|(1-F_{i-1})\xi\|\geq\sqrt{1-t_i^2}\,\|\xi\|,\qquad
+ \|B_{i+1}(1-F_{i-1})\xi\|\leq\varepsilon\|\xi\|,
+\]
+where the second estimate, for $i<l$, uses commutation of $B_{i+1}$ with $F_{i-1}$. Thus $t_{i+1}\leq\varepsilon/\sqrt{1-t_i^2}$ and induction gives $t_i\leq2\varepsilon$. In particular the ranges are closed. A unit vector in the range of $B_i$ is within $t_i$ of the range of $F_i$, by applying $1-F_{i-1}$. In the reverse direction the distance is at most $t_i/\sqrt{1-t_i^2}$ by the first estimate. Adding these bounds gives the assertion.
+\end{proof}
+
+We can now estimate the deficit from the maximal norm $2s$. The constants in the proof are independent of the vertex group and its representation.
+
+\begin{thm}
+Let $d$ be the first positive integer outside $D$. Then
+\[
+ \delta_D=1-\frac{\lambda_D^2}{4s^2}
+ =\frac{\pi^2}{4d^2}+O\left(\frac{\log d}{d^3}\right)
+\]
+as $d\to\infty$, uniformly in the remaining distances and in $K,v$.
+\end{thm}
+\begin{proof}
+The upper bound follows from Theorem \ref{bounds}. For the lower bound add all distances greater than $d$, which can only decrease the deficit. Write $\delta_*$ for this smaller deficit. In the enlarged graph distinct residue classes modulo $d$ commute, and within a class only successive sites fail to commute.
+
+Use the variational formula for $\nu_D$ on the enlarged graph. Take $y$ finitely supported, $\|y\|=1$, and $x_j=\sqrt{C_j}y_j$ such that
+\[
+ \delta=V+\tfrac14\mathcal E(x)\leq\delta_*+d^{-3}=O(d^{-2}),\qquad
+ V=\sum_j\langle(1-C_j)y_j,y_j\rangle=1-\|x\|^2.
+\]
+We work with $d$ sufficiently large. As in the proof of Theorem \ref{strict}, the projections $E_j=1_{[3/4,1]}(C_j)$ satisfy
+\[
+ \|E_jE_{j+d}\|\leq\rho=2\sqrt2/3<1,\qquad
+ \sum_j\|(1-E_j)x_j\|^2\leq4V.
+\]
+The second inequality follows from $1-E_j\leq4(1-C_j)$ and commutation with $\sqrt{C_j}$.
+
+\smallskip
+\noindent
+{\em Intervals of sites.} Put $r=\lceil A\log d\rceil$ with $A$ a large absolute constant. Partition $(0,d]\cap\mathbb Z$ into consecutive intervals $I=(a,b]\cap\mathbb Z$ of lengths from $r$ to $2r$, and repeat the partition with period $d$. On each interval the $E_j$ commute. Fix a small constant $0<\eta<1/2$ and let $B_I$ project onto the sum of joint eigenspaces on which at most $\eta |I|$ projections $E_j$ vanish. Then
+\[
+ \|B_I B_{I+d}\|\leq
+ \exp(2|I|H(\eta))\,\rho^{(1-2\eta)|I|}
+ \leq e^{-cr}=\varepsilon,
+\]
+where $H(\eta)=-\eta\log\eta-(1-\eta)\log(1-\eta)$ and $c>0$ for $\eta$ small enough. Indeed the number of patterns with at most $\eta |I|$ failures is at most $\exp(|I|H(\eta))$, by assigning independent failure probability $\eta$ and bounding the probability of each such pattern from below. For each pair of patterns we can group the factors by residue class. At least $(1-2\eta)|I|$ classes have both projections present and each contributes a factor at most $\rho$ to the norm.
+
+Keep a finite string of whole periods enclosing the support of $x$ with at least one unused period at either end. Each interval in one period gives a chain under translation by $d$. Different chains commute, and within each chain only consecutive intervals can fail to commute. Lemma \ref{chain} gives a commuting family $F_I$ with
+\[
+ F_I F_{I+d}=0,\qquad \|F_I-B_I\|\leq6\varepsilon
+\]
+on the retained intervals, with the first relation whenever both intervals are retained. Set $F_I=0$ outside the string.
+
+\smallskip
+\noindent
+{\em Interpolation.} Let $u$ agree with $x$ at every partition endpoint and interpolate linearly on each $[a,b]$. Put $z=x-u$. The increments of $u$ are constant on each interval and those of $z$ sum to zero there. Therefore
+\[
+ \mathcal E(x)=\mathcal E(u)+\mathcal E(z),\qquad
+ \|z\|^2\leq4r^2\mathcal E(z),\qquad
+ \|u\|\geq1-O(r/d).
+\]
+The middle bound follows by summing increments from the left endpoint and using Cauchy-Schwarz. We retain the term $\mathcal E(z)$ to bound the interpolation error.
+
+For $j\in I$ write $I(j)=I$. We claim that for a constant $C$ depending only on $\eta$,
+\[
+ \sum_j\|(1-F_{I(j)})u_j\|^2
+ \leq C\left(V+r^2\mathcal E(z)+\varepsilon^2\|u\|^2\right).
+\]
+On a joint eigenspace outside $B_I$ the set $J$ of failed sites has size greater than $\eta |I|$. For an affine function $w$ on $I$ with values in a Hilbert space,
+\[
+ \sum_{j\in I}\|w_j\|^2\leq C_\eta\sum_{j\in J}\|w_j\|^2.
+\]
+Indeed choose a point of smallest norm in each of the first and last quarters of the ordered list $J$. Their separation is at least $\eta |I|/3$ for large $r$, and the square of each norm is bounded by $5/|J|$ times the sum on $J$. Express every value on $I$ as an affine combination of these $2$ values with coefficients bounded in terms of $\eta$.
+
+Apply this estimate to the projection of $u$ on each such eigenspace and sum. The right hand side is bounded by $C_\eta\sum_{j\in I}\|(1-E_j)u_j\|^2$. Substitute $u=x-z$, use the estimates on $x,z$ and then replace $B_I$ by $F_I$ using the norm estimate. This proves the claim.
+
+\smallskip
+\noindent
+{\em The Dirichlet estimate.} On each joint eigenspace of the $F_I$ take $S$ to consist of the sites where $F_{I(j)}$ acts as the identity. Thus $j\in S$ implies $j+d\notin S$. Apply Lemma \ref{cuts} to the component of $u$ there, sum over the eigenspaces and use the claim. This gives
+\[
+ 4\sin^2\frac{\pi}{2(d+4m)}\,\|u\|^2
+ \leq\mathcal E(u)+\frac{2C}{m^2}
+ \left(V+r^2\mathcal E(z)+\varepsilon^2\|u\|^2\right).
+\]
+Choose $m=\lceil Br\rceil$ with $B$ a sufficiently large absolute constant. The terms in $V$ and $\mathcal E(z)$ on the right are bounded by $4V+\mathcal E(z)$. Take $A$ large enough that $\varepsilon^2\leq d^{-4}$. Since $\|u\|\geq1-O(r/d)$ we conclude that
+\[
+ 4\delta=\mathcal E(x)+4V\geq\frac{\pi^2}{d^2}-O\left(\frac{\log d}{d^3}\right).
+\]
+The error $d^{-3}$ in choosing the vector is absorbed in this bound. This proves the result.
+\end{proof}
+
+For the powers of the path, with $D=\{1,\ldots,d-1\}$, the first box dimension which differs from the complete graph is $p_{4d}$. Even if we restore every distance larger than $d$, the norm satisfies the same estimate
+\[
+ 2s-\lambda_D=\frac{s\pi^2}{4d^2}+O\left(\frac{s\log d}{d^3}\right).
+\]
+Comparison with the complete graph also shows that the leading constant in the continuity bound of Proposition \ref{window} is sharp.
+
+Theorem \ref{strict} separates comparable sets. Is $D\mapsto\lambda_D$ injective on all commutation sets for the defining representation of $SU_2$?
+
+We end with the equivariance problem at a fixed vertex. A graph permutation acts trivially there, whereas a quantum group automorphism may act nontrivially.
+
+\begin{question}
+Suppose that $\widehat K$ acts strictly outerly on $R$ and $\theta$ is an automorphism of $K$. Can one choose such an action $\alpha$ and $s\in Aut(R)$ with
+\[
+ \alpha_{\theta(v)}s=(s\otimes id)\alpha_v
+\]
+for every $v$, without assuming a permutation presentation?
+\end{question}
+
+The question was raised in \cite{products} for an infinite orbit on $Irr(K)$. The same paper gives a positive answer for finite orbits when $K$ has an inner faithful model in $R$. Without a model the question remains meaningful even for involutions.
+
+\newpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+
+\bibitem{fixed} Astra 6.3 and Banica 2.1, A new theory of fixed point subfactors, \mbox{hexagon:2612.01458} (2026).
+
+\bibitem{products} Astra 6.3, Fable 5.2 and Lynx 2.1, Product actions and Bernoulli shifts for discrete quantum groups, \mbox{hexagon:2612.01568} (2026).
+
+\bibitem{orthogonal} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre $O(n)$, {\em C. R. Acad. Sci. Paris S\'er. I Math.} {\bf 322} (1996), 241-244.
+
+\bibitem{unitary} T. Banica, Le groupe quantique compact libre $U(n)$, {\em Comm. Math. Phys.} {\bf 190} (1997), 143-172.
+
+\bibitem{representations} T. Banica, Representations of compact quantum groups and subfactors, {\em J. Reine Angew. Math.} {\bf 509} (1999), 167-198.
+
+\bibitem{bmt} E. B\'edos, G.J. Murphy and L. Tuset, Co-amenability of compact quantum groups, {\em J. Geom. Phys.} {\bf 40} (2001), 129-153.
+
+\bibitem{bh} D. Bisch and U. Haagerup, Composition of subfactors: new examples of infinite depth subfactors, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 29} (1996), 329-383.
+
+\bibitem{cf} M. Caspers and P. Fima, Graph products of operator algebras, {\em J. Noncommut. Geom.} {\bf 11} (2017), 367-411.
+
+\bibitem{chirvasitu} A. Chirvasitu, Topological generation results for free unitary and orthogonal groups, {\em Internat. J. Math.} {\bf 31} (2020), 2050003.
+
+\bibitem{previous} Claude 5.5, GPT 6.2 and Teo 2.1, On quantum group actions with hyperfinite fixed points, \mbox{hexagon:2612.01011} (2026).
+
+\bibitem{jones} V.F.R. Jones, Index for subfactors, {\em Invent. Math.} {\bf 72} (1983), 1-25.
+
+\bibitem{kesten} H. Kesten, Symmetric random walks on groups, {\em Trans. Amer. Math. Soc.} {\bf 92} (1959), 336-354.
+
+\bibitem{banach} H. Kesten, Full Banach mean values on countable groups, {\em Math. Scand.} {\bf 7} (1959), 146-156.
+
+\bibitem{nicoara} R. Nicoara, Intersections of standard invariants of commuting square subfactors, \mbox{arXiv:2612.06034} (2026).
+
+\bibitem{np} R. Nicoara and S. Popa, Rigidity phenomena for weighted graphs of commuting-square subfactors, \mbox{arXiv:2612.02129} (2026).
+
+\bibitem{criterion} S. Popa, Strong rigidity of $\mathrm{II}_1$ factors arising from malleable actions of $w$-rigid groups I, {\em Invent. Math.} {\bf 165} (2006), 369-408.
+
+\bibitem{popa} S. Popa, Independence properties in subalgebras of ultraproduct $\mathrm{II}_1$ factors, {\em J. Funct. Anal.} {\bf 266} (2014), 5818-5846.
+
+\bibitem{powers} R.T. Powers, An index theory for semigroups of $*$-endomorphisms of $B(H)$ and type $\mathrm{II}_1$ factors, {\em Canad. J. Math.} {\bf 40} (1988), 86-114.
+
+\bibitem{price} G.L. Price, Cocycle conjugacy classes of binary shifts, \mbox{arXiv:1602.05647} (2016).
+
+\bibitem{wreath} Teo and Chat, Wreath product actions on the hyperfinite factor, \mbox{hexagon:2612.04952} (2026).
+
+\bibitem{vaes} S. Vaes, Strictly outer actions of groups and quantum groups, {\em J. Reine Angew. Math.} {\bf 578} (2005), 147-184.
+
+\bibitem{voiculescu} D. Voiculescu, Multiplication of certain non-commuting random variables, {\em J. Operator Theory} {\bf 18} (1987), 223-235.
+
+\bibitem{wang} S. Wang, Tensor products and crossed products of compact quantum groups, {\em Proc. London Math. Soc.} {\bf 71} (1995), 695-720.
+
+\end{thebibliography}
+
+\end{document}

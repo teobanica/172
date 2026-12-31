@@ -1,0 +1,13 @@
+SU(2) empty graph formula agrees with results.txt through degree 12.
+S3 standard   bits for 1,2 followed by p_0 through p_8
+00 1 1 7 62 603 6146 64534 692476 7557267
+01 1 1 7 62 603 6146 64534 692476 7557275
+10 1 1 7 62 607 6306 68606 776364 9085383
+11 1 1 7 62 607 6306 68606 776364 9085727
+Jumps at p_4, p_8 without 1, p_8 with 1: 4 8 344
+Nicoara-Popa index 8   bits for 1,2 followed by q_0 through q_8
+00 1 1 5 28 167 1036 6602 42904 283020
+01 1 1 5 28 167 1036 6602 42904 283024
+10 1 1 5 28 168 1056 6860 45648 309264
+11 1 1 5 28 168 1056 6860 45648 309280
+Jumps at q_4, q_8 without 1, q_8 with 1: 1 4 16
